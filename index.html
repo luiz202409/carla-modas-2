@@ -1,0 +1,131 @@
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carla Modas - Início</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json"> 
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Carla Modas</h1>
+            <div class="links-navegacao">
+                <a href="index.html">Início</a>
+                <span id="contador-carrinho" title="Itens no Carrinho">🛒 Carrinho (0)</span>
+                
+                <button id="btn-finalizar-index" class="btn-adicionar-carrinho" style="width: auto; margin: 0; padding: 8px 15px;">
+                    Finalizar Pedido
+                </button>
+            </div>
+            <div class="links-sociais">
+                <a href="URL_DO_SEU_INSTAGRAM" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/5513997679355" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <h2>Destaques da Semana</h2>
+
+        <div class="filtros-container">
+            <label for="filtroPreco">Filtrar por Preço Máximo:</label>
+            <select id="filtroPreco">
+                <option value="99999">Mostrar Todos</option>
+                <option value="79.90">Até R$ 79,90</option>
+                <option value="99.90">Até R$ 99,90</option>
+                <option value="119.90">Até R$ R$ 119,90</option>
+                <option value="150.00">Até R$ 150,00</option>
+                <option value="200.00">Até R$ 200,00</option>
+            </select>
+        </div>
+        
+        <section class="grid-produtos">
+            
+            <div class="produto-card" data-nome="Camiseta Floral" data-preco="129.90" data-imagem="img/Camiseta-Floral.png">
+                <img src="img/camiseta-floral.png" alt="Camiseta Floral" class="produto-imagem">
+                <h3>Camiseta Floral Verão</h3>
+                <p class="produto-preco">R$ 129,90</p>
+                <button class="btn-adicionar-carrinho">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="produto-card" data-nome="Blusa Básica Algodão" data-preco="69.90" data-imagem="img/blusa-basica.jpg">
+                <img src="img/blusa-basica.jpg" alt="Blusa Básica Algodão" class="produto-imagem">
+                <h3>Blusa Básica Algodão</h3>
+                <p class="produto-preco">R$ 69,90</p>
+                <button class="btn-adicionar-carrinho">Adicionar ao Carrinho</button>
+            </div>
+            
+            <div class="produto-card" data-nome="Calça Jeans Skinny" data-preco="149.90" data-imagem="img/calca-jeans.jpg">
+                <img src="img/calca-jeans.jpg" alt="Calça Jeans Skinny" class="produto-imagem">
+                <h3>Calça Jeans Skinny</h3>
+                <p class="produto-preco">R$ 149,90</p>
+                <button class="btn-adicionar-carrinho">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="produto-card" data-nome="Saia Plissada Rosa" data-preco="99.90" data-imagem="img/saia-plissada.jpg">
+                <img src="img/saia-plissada.jpg" alt="Saia Plissada Rosa" class="produto-imagem">
+                <h3>Saia Plissada Rosa</h3>
+                <p class="produto-preco">R$ 99,90</p>
+                <button class="btn-adicionar-carrinho">Adicionar ao Carrinho</button>
+            </div>
+            
+            <div class="produto-card" data-nome="Camiseta Tribal" data-preco="59.90" data-imagem="img/camiseta-tribal.jpg">
+                <img src="img/camiseta-tribal.jpg" alt="Camiseta com Estampa Tribal" class="produto-imagem">
+                <h3>Camiseta Estampa Tribal</h3>
+                <p class="produto-preco">R$ 59,90</p>
+                <button class="btn-adicionar-carrinho">Adicionar ao Carrinho</button>
+            </div>
+            
+        </section>
+        
+    </main>
+
+    <div id="carrinho-modal" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar-modal">&times;</span>
+            <div id="resumo-carrinho-conteudo">
+                <h2>🛒 Seu Carrinho de Compras</h2>
+                <div id="lista-carrinho-modal" class="lista-carrinho">
+                    </div>
+              
+               <div class="modal-rodape">
+    <div class="total-container">
+        <span>Subtotal (Produtos):</span>
+        <span id="valor-subtotal-modal" class="valor-total">R$ 0,00</span> 
+    </div>
+    
+    <div class="total-container">
+        <span>Frete:</span>
+        <span id="valor-frete-modal" class="valor-total">R$ 0,00</span>
+    </div>
+    
+    <div class="total-container" style="font-size: 1.6em; border-top: 2px solid #ff69b4; padding-top: 10px;">
+        <span>TOTAL A PAGAR:</span>
+        <span id="valor-total-final-modal" class="valor-total" style="color: #ff69b4;">R$ 0,00</span>
+    </div>
+    
+    <button id="btn-finalizar-whatsapp" class="btn-whatsapp">
+        <i class="fab fa-whatsapp"></i> Finalizar Pedido
+    </button>
+</div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2025 Carla Modas</p>
+    </footer>
+
+    <script src="script-carrinho.js"></script>
+</body>
+</html>
+            
+             
+         
+            
+        
